@@ -1,0 +1,37 @@
+# 創建requirements.txt
+cat > requirements.txt << EOF
+# 深度學習框架
+torch>=1.13.0
+stable-baselines3[extra]>=2.0.0
+gymnasium>=0.26.0
+
+# SUMO交通模擬
+sumo-rl>=1.4.0
+traci>=1.14.0
+
+# Web框架
+flask>=2.3.0
+flask-socketio>=5.3.0
+
+# 數據處理
+numpy>=1.21.0
+pandas>=1.5.0
+scipy>=1.9.0
+
+# 視覺化
+matplotlib>=3.6.0
+plotly>=5.15.0
+opencv-python>=4.7.0
+
+# 配置管理
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# 開發工具
+pytest>=7.0.0
+black>=22.0.0
+flake8>=5.0.0
+EOF
+
+# 安裝所有依賴
+pip install -r requirements.txt

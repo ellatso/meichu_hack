@@ -1,0 +1,53 @@
+# data/config/system_config.yaml
+system:
+  name: "智慧交通AI控制系統"
+  version: "1.0.0"
+  environment: "demo"
+
+sumo:
+  gui: false
+  net_file: "data/networks/xinyi_corridor.net.xml"
+  route_file: "data/routes/xinyi_traffic.rou.xml"
+  step_length: 0.1
+  simulation_time: 3600
+
+ai_models:
+  green_wave:
+    algorithm: "DQN"
+    learning_rate: 0.001
+    buffer_size: 50000
+    target_headway: 180
+    
+  pedestrian:
+    base_crossing_time: 25
+    elderly_extra_time: 8
+    max_crossing_time: 60
+    
+  bus_coordination:
+    target_headway: 180
+    max_holding_time: 30
+    punctuality_window: 120
+    
+  emergency:
+    detection_range: 500
+    clearance_lead_time: 30
+    priority_duration: 45
+
+web_interface:
+  host: "localhost"
+  port: 5000
+  debug: true
+  
+demo_scenarios:
+  morning_rush:
+    traffic_multiplier: 1.6
+    pedestrian_multiplier: 1.4
+    duration: 1800
+  
+  emergency_event:
+    emergency_vehicle_spawn_rate: 0.1
+    traffic_multiplier: 1.2
+    
+  bus_bunching:
+    bus_spawn_rate: 0.3
+    bunching_probability: 0.7
